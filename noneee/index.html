@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valentines invitation</title>
+<link rel="icon" href="resources/fav.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;}
+html,body{width:100%;height:100%;overflow:hidden;}
+body{position:relative;background:#f9c8da;color:#fff;}
+.video-background,.heart-overlay{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;z-index:-2;}
+.video-background video,.heart-overlay video{width:100%;height:100%;object-fit:cover;}
+.video-background::after{content:"";position:absolute;inset:0;background:rgba(255,192,203,0.18);}
+.container{position:relative;z-index:2;width:min(92vw,520px);min-height:420px;margin:auto;top:50%;transform:translateY(-50%);padding:24px 18px;border-radius:28px;background:rgba(255,255,255,0.26);backdrop-filter:blur(10px);box-shadow:0 18px 50px rgba(0,0,0,0.15);border:1px solid rgba(255,255,255,0.25);text-align:center;}
+.image-box{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.actual-image img{width:180px;max-width:60vw;height:auto;display:block;user-select:none;pointer-events:none;filter:drop-shadow(0 10px 20px rgba(0,0,0,0.15));}
+.text-one{width:100%;padding:0 8px;}
+#text{font-size:1.35rem;line-height:1.8;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,0.35);font-weight:700;}
+.yes-no{display:flex;justify-content:center;gap:14px;margin-top:22px;flex-wrap:wrap;}
+button,.msg-btn{border:none;outline:none;cursor:pointer;padding:12px 24px;min-width:120px;border-radius:999px;font-size:1.05rem;font-weight:800;transition:transform 0.18s ease,opacity 0.18s ease,box-shadow 0.18s ease;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;}
+button:hover,.msg-btn:hover{transform:translateY(-2px) scale(1.02);}
+.yes{background:linear-gradient(135deg,#ff4f88,#ff7bb4);color:white;box-shadow:0 10px 24px rgba(255,79,136,0.35);}
+.no{background:linear-gradient(135deg,#7c5cff,#5fc4ff);color:white;box-shadow:0 10px 24px rgba(95,196,255,0.28);}
+.msg-btn{margin-top:18px;background:linear-gradient(135deg,#ffd166,#ff8fab);color:#1c1026;box-shadow:0 10px 24px rgba(255,209,102,0.25);}
+.success-screen{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(255,192,203,0.35);backdrop-filter:blur(6px);}
+.success-screen.show{display:flex;}
+.success-card{width:min(92vw,460px);border-radius:30px;padding:28px 20px 24px;text-align:center;background:rgba(255,255,255,0.78);border:1px solid rgba(255,255,255,0.4);box-shadow:0 20px 60px rgba(0,0,0,0.18);color:#ff4f88;}
+.success-card h1{font-size:1.7rem;line-height:1.6;margin-bottom:8px;text-shadow:none;}
+.success-card p{font-size:1.05rem;opacity:0.95;margin-top:8px;margin-bottom:8px;color:#ff4f88;}
+.hidden{display:none !important;}
+</style>
+</head>
+<body>
+
+<div class="video-background">
+  <video autoplay loop muted playsinline>
+    <source src="resources/heart.webm" type="video/webm">
+    Your browser does not support the video tag.
+  </video>
+</div>
+
+<div class="container" id="mainCard">
+  <div class="image-box">
+    <div class="actual-image">
+      <img src="resources/cat-heart.gif" alt="sticker" id="sticker">
+    </div>
+    <div class="text-one">
+      <p id="text">هاي نوحييي نوني اثونت احبت والله</p>
+    </div>
+  </div>
+
+  <div class="yes-no" id="buttons">
+    <button class="yes" id="yes">احبك</button>
+    <button class="no" id="no">هيتوووو</button>
+  </div>
+</div>
+
+<div class="success-screen" id="successScreen">
+  <div class="heart-overlay">
+    <video autoplay loop muted playsinline>
+      <source src="resources/heart.webm" type="video/webm">
+    </video>
+  </div>
+  <div class="success-card">
+    <h1>ابوث نوحتتت يالله 🥺</h1>
+    <p>message me</p>
+    <a class="msg-btn" href="https://t.me/rkshzx" target="_blank" rel="noopener noreferrer">message me</a>
+  </div>
+</div>
+
+<script>
+const textEl=document.getElementById("text");
+const stickerEl=document.getElementById("sticker");
+const yesBtn=document.getElementById("yes");
+const noBtn=document.getElementById("no");
+const successScreen=document.getElementById("successScreen");
+let noCount=0;
+
+const steps=[
+{question:"هاي نوحييي نوني اثونت احبت والله",yesText:"احبك",noText:"هيتوووو",sticker:"resources/cat-heart.gif"},
+{question:"اكيد بعثتيها بالغلط ما ؟",yesText:"احبك",noText:"هيتوووو",sticker:"resources/cry1.png"},
+{question:"غلطاني اكيد صح ؟",yesText:"احبك",noText:"هيتوووو",sticker:"resources/cry2.png"},
+{question:"غاح ابكي والله 🥺",yesText:"احبك",noText:null,sticker:"resources/cry3.png"}
+];
+
+function render(){
+const step=steps[Math.min(noCount,steps.length-1)];
+textEl.textContent=step.question;
+yesBtn.textContent=step.yesText;
+stickerEl.src=step.sticker;
+if(step.noText){noBtn.classList.remove("hidden");noBtn.textContent=step.noText;}
+else{noBtn.classList.add("hidden");}
+}
+
+function openSuccess(){successScreen.classList.add("show");}
+yesBtn.addEventListener("click",openSuccess);
+noBtn.addEventListener("click",()=>{
+if(noCount<3){noCount++;render();}
+});
+render();
+</script>
+
+</body>
+</html>
